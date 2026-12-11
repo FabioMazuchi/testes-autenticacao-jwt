@@ -21,7 +21,7 @@ public class SecurityConfig {
   public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity)throws Exception {
     return httpSecurity
             .csrf(AbstractHttpConfigurer::disable)
-//            .cors(Customizer.withDefaults())
+            .cors(Customizer.withDefaults())
             .sessionManagement(
                     session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
