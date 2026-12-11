@@ -4,12 +4,16 @@ import com.example.testes.entity.User;
 import com.example.testes.repository.UserRepository;
 import com.example.testes.service.exception.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class UserService {
+public class UserService implements UserDetailsService {
 
   private final UserRepository userRepository;
 
@@ -19,6 +23,9 @@ public class UserService {
   }
 
   public User create(User user) {
+    String hashedPassword = new BCryptPasswordEncoder().encode(user.getPassword());
+
+    user.setPassword(hashedPassword);
     return userRepository.save(user);
   }
 
@@ -35,5 +42,11 @@ public class UserService {
     User user = getById(id);
     userRepository.delete(user);
     return user;
+  }
+
+  @Override
+  public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    return userRepository.findByUsername(username).
+            orElseThrow(() -> new UsernameNotFoundException(username));
   }
 }
