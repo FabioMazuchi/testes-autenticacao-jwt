@@ -21,14 +21,6 @@ public class UserController {
     this.userService = userService;
   }
 
-  @PostMapping
-  @ResponseStatus(HttpStatus.CREATED)
-  public UserDto create(@RequestBody UserCreationDto userCreationDto) {
-    return UserDto.fromEntity(
-            userService.create(userCreationDto.toEntity())
-    );
-  }
-
   @GetMapping
   public List<UserDto> getAll() {
     return userService.getAll()
